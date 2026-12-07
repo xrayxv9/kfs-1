@@ -47,6 +47,7 @@ static dict fn_mapping[] = {
 	{'c', _putchar},
 	{'s', _putstr},
 	{'i', _base10_itoa},
+	{'d', _base10_itoa},
 	{'p', _Xbase16_itoa},
 	{'x', _xbase16_itoa},
 	{'X', _Xbase16_itoa},
