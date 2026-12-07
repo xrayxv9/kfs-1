@@ -33,5 +33,8 @@ void kernel_main(uint32_t magic, struct multiboot_info *mbi) {
 		ft_putchar(s[i], WHITE);
 	}
 
-	printf("Hello World %d", 84);	
+	printf("\nHello World %d\n", 84);	
+	printf("str test: %s\n", "coucou");	
+	printf("char test: %c\n", 'c');	
+	printf("addr test: %p\n", (void *)str);	
 }
