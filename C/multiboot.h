@@ -188,6 +188,10 @@ void		outb(uint16_t port, uint8_t val);
 uint8_t		inb(uint16_t port);
 void		PIC_sendEOI(uint8_t irq);
 void		ft_putchar(uint8_t c, uint32_t color);
+uint32_t	ft_strlen(uint32_t *s);
+int			calc_len(int num);
+char		*itoa(int num, char *s, uint32_t len, char *base);
+
 
 
 #endif
