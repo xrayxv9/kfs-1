@@ -40,9 +40,9 @@ static char scancode_to_char(uint8_t scancode) {
     char c = shift ? keymap_shift[scancode] : keymap_normal[scancode];
 
     if (capslock && c >= 'a' && c <= 'z') {
-        c = (char)(c + ' ');
+        c = (char)(c + '0');
     } else if (capslock && shift && c >= 'A' && c <= 'Z') {
-        c = (char)(c - ' ');
+        c = (char)(c - '0');
     }
 
     return c;
