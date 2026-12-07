@@ -13,7 +13,7 @@ int	_putchar(void *x) {
 }
 
 int	_putstr(void *x) {
-	return ft_putstr((char*)x, WHITE);
+	return ft_putstr(*(char **)x, WHITE);
 }
 
 int	_base10_itoa(void *x) {
@@ -21,28 +21,28 @@ int	_base10_itoa(void *x) {
 	int32_t nlen = calc_len(n);
 	char	s[nlen];
 
-	itoa(n, s, nlen, "0123456789");
-	_putstr(s);
+	char *str = itoa(n, s, nlen, "0123456789");
+	_putstr(&str);
 	return nlen;
 }
 
 int	_xbase16_itoa(void *x) {
-	int32_t n = *(int32_t *)x;
+	uintptr_t n = (uint32_t)*(void **)x;
 	int32_t nlen = calc_len(n);
 	char	s[nlen];
 
-	itoa(n, s, nlen, "0123456789abcdef");
-	_putstr(s);
+	char *str = itoa(n, s, nlen, "0123456789abcdef");
+	_putstr(&str);
 	return nlen;
 }
 
 int	_Xbase16_itoa(void *x) {
-	int32_t n = *(int32_t *)x;
+	int32_t n = *(uint32_t *)x;
 	int32_t nlen = calc_len(n);
 	char	s[nlen];
 
-	itoa(n, s, nlen, "0123456789ABCDEF");
-	_putstr(s);
+	char *str = itoa(n, s, nlen, "0123456789ABCDEF");
+	_putstr(&str);
 	return nlen;
 }
 
@@ -83,7 +83,7 @@ int	printf(const char *str, ...) {
 			} else {
 				callfn fn = find(*(str + 1));
 				void *iarg = va_arg(args, void *);
-				retlen += fn(iarg);
+				retlen += fn(&iarg);
 			}
 			str++;
 		} else {
