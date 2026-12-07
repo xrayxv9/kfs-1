@@ -31,5 +31,7 @@ void kernel_main(uint32_t magic, struct multiboot_info *mbi) {
 	char *s = itoa(i, str, len, "0123456789");
 	for (int i = 0; s[i]; i++){
 		ft_putchar(s[i], WHITE);
-	} 
+	}
+
+	printf("Hello World %d", 84);	
 }

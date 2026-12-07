@@ -18,28 +18,28 @@ int	_putstr(void *x) {
 
 int	_base10_itoa(void *x) {
 	int32_t n = *(int32_t *)x;
-	int32_t nlen = calc_len(x);
-	char*	s[nlen];
+	int32_t nlen = calc_len(n);
+	char	s[nlen];
 
-	ft_itoa(n, s, nlen, "0123456789");
+	itoa(n, s, nlen, "0123456789");
 	return nlen;
 }
 
 int	_xbase16_itoa(void *x) {
 	int32_t n = *(int32_t *)x;
 	int32_t nlen = calc_len(n);
-	char*	s[nlen];
+	char	s[nlen];
 
-	ft_itoa(n, s, nlen, "0123456789abcdef");
+	itoa(n, s, nlen, "0123456789abcdef");
 	return nlen;
 }
 
 int	_Xbase16_itoa(void *x) {
 	int32_t n = *(int32_t *)x;
 	int32_t nlen = calc_len(n);
-	char*	s[nlen];
+	char	s[nlen];
 
-	ft_itoa(x, s, nlen, "0123456789ABCDEF");
+	itoa(n, s, nlen, "0123456789ABCDEF");
 	return nlen;
 }
 
@@ -89,9 +89,4 @@ int	printf(const char *str, ...) {
 	}
 	
 	return (retlen);
-}
-
-void	main(void) {
-	printf("ff");	
-	return ;
 }

@@ -193,5 +193,6 @@ uint32_t	ft_putstr(char *str, uint32_t color);
 uint32_t	ft_strlen(uint32_t *s);
 int			calc_len(int num);
 char		*itoa(int num, char *s, uint32_t len, char *base);
+int			printf(const char *str, ...);
 
 #endif
