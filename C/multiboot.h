@@ -7,6 +7,7 @@
 
 
 #include <stdbool.h>
+#include <stdarg.h>
 
 // Obtained By looking at the objdump -t of the font.o
 extern char _binary_Lat15_Terminus16_psf_start[];
@@ -188,6 +189,7 @@ void		outb(uint16_t port, uint8_t val);
 uint8_t		inb(uint16_t port);
 void		PIC_sendEOI(uint8_t irq);
 void		ft_putchar(uint8_t c, uint32_t color);
+uint32_t	ft_putstr(char *str, uint32_t color);
 
 
 #endif

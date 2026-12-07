@@ -79,3 +79,14 @@ void ft_putchar(uint8_t c, uint32_t color){
 		g_display.cursor_y += g_display.char_size;
 	}
 }
+
+
+uint32_t	ft_putstr(char *str, uint32_t color) {
+	char *start = str;
+
+	while(*str != 0) {
+		ft_putchar(*str, color);
+		str++;	
+	}
+	return str - start;	
+}
