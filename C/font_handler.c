@@ -44,9 +44,7 @@ void ft_putchar(uint8_t c, uint32_t color){
         if (g_display.cursor_x >= 8) {
             g_display.cursor_x -= 8;
 			cls(g_display.cursor_x, g_display.cursor_x + 8, g_display.cursor_y, g_display.cursor_y + g_display.char_size);
-        } else if (g_display.cursor_x == 0 && g_display.cursor_y >= g_display.char_size){
-			g_display.cursor_y -= g_display.char_size;
-		}
+        }
 		return ;
     }
 	if (c == '\t'){

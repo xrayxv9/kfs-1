@@ -25,6 +25,11 @@ void kernel_main(uint32_t magic, struct multiboot_info *mbi) {
 	PIC_remap(0x20, 0x28);
 	IRQ_clear_mask(1);
 	idt_init();
-	ft_putchar('4', WHITE);
-	ft_putchar('2', WHITE);
+	uint32_t i = 42;
+	uint32_t len = calc_len(i);
+	char str[len];
+	char *s = itoa(i, str, len, "0123456789");
+	for (int i = 0; s[i]; i++){
+		ft_putchar(s[i], WHITE);
+	} 
 }
