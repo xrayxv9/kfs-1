@@ -56,7 +56,7 @@ ISODIR = isodir
 # Build Rules
 # ==========================================
 
-.PHONY: all clean fclean
+.PHONY: all clean fclean re
 
 all: $(ISO_IMAGE)
 
@@ -97,3 +97,5 @@ clean:
 # Thorough clean
 fclean: clean
 	rm -f $(ISO_IMAGE)
+
+re: clean all
