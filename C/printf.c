@@ -22,6 +22,7 @@ int	_base10_itoa(void *x) {
 	char	s[nlen];
 
 	itoa(n, s, nlen, "0123456789");
+	_putstr(s);
 	return nlen;
 }
 
@@ -31,6 +32,7 @@ int	_xbase16_itoa(void *x) {
 	char	s[nlen];
 
 	itoa(n, s, nlen, "0123456789abcdef");
+	_putstr(s);
 	return nlen;
 }
 
@@ -40,6 +42,7 @@ int	_Xbase16_itoa(void *x) {
 	char	s[nlen];
 
 	itoa(n, s, nlen, "0123456789ABCDEF");
+	_putstr(s);
 	return nlen;
 }
 
