@@ -1,6 +1,6 @@
 #include "multiboot.h"
 
-typedef int (*callfn)(va_list args);
+typedef int (*callfn)(va_list *args);
 
 typedef struct {
 	const char	key;
