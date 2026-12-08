@@ -24,7 +24,7 @@ int	_base10_itoa(va_list *args) {
 	char	s[nlen];
 
 	char *str = itoa(n, s, nlen, "0123456789");
-	_putstr(&str);
+	ft_putstr(str, WHITE);
 	return nlen;
 }
 
@@ -34,7 +34,7 @@ int	_xbase16_itoa(va_list *args) {
 	char	s[nlen];
 
 	char *str = itoa(n, s, nlen, "0123456789abcdef");
-	_putstr(&str);
+	ft_putstr(str, WHITE);
 	return nlen;
 }
 
@@ -44,7 +44,7 @@ int	_Xbase16_itoa(va_list *args) {
 	char	s[nlen];
 
 	char *str = itoa(n, s, nlen, "0123456789ABCDEF");
-	_putstr(&str);
+	ft_putstr(str, WHITE);
 	return nlen;
 }
 
