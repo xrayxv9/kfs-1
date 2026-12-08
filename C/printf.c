@@ -1,6 +1,6 @@
 #include "multiboot.h"
 
-typedef int (*callfn)(void *);
+typedef int (*callfn)(va_list *args);
 
 typedef struct {
 	const char	key;
@@ -8,18 +8,18 @@ typedef struct {
 } dict;
 
 int	_putchar(va_list *args) {
-	char c = va_arg(args, char);
+	int c = va_arg(*args, int);
 	ft_putchar(c, WHITE);
 	return 1;
 }
 
 int	_putstr(va_list *args) {
-	char *str = va_arg(args, char *);
+	char *str = va_arg(*args, char *);
 	return ft_putstr(str, WHITE);
 }
 
 int	_base10_itoa(va_list *args) {
-	int32_t n = va_arg(args, int32_t);
+	int32_t n = va_arg(*args, int32_t);
 	int32_t nlen = calc_len(n);
 	char	s[nlen];
 
@@ -29,7 +29,7 @@ int	_base10_itoa(va_list *args) {
 }
 
 int	_xbase16_itoa(va_list *args) {
-	int32_t n = va_arg(args, int32_t);
+	int32_t n = va_arg(*args, int32_t);
 	int32_t nlen = calc_len(n);
 	char	s[nlen];
 
@@ -39,7 +39,7 @@ int	_xbase16_itoa(va_list *args) {
 }
 
 int	_Xbase16_itoa(va_list *args) {
-	int32_t n = va_arg(args, int32_t);
+	int32_t n = va_arg(*args, int32_t);
 	int32_t nlen = calc_len(n);
 	char	s[nlen];
 
@@ -81,14 +81,16 @@ int	printf(const char *str, ...) {
 	while(*str != 0) {
 		if (*str == '%') {
 			if (*(str + 1) == '%') {
-				retlen += _putchar("%");
+				ft_putchar('%', WHITE);
+				retlen++;
 			} else {
 				callfn fn = find(*(str + 1));
 				retlen += fn(&args);
 			}
 			str++;
 		} else {
-			retlen += _putchar((char *)str);
+			ft_putchar(*str, WHITE);
+			retlen++;	
 		}
 		str++;
 	}
