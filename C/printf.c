@@ -7,17 +7,19 @@ typedef struct {
 	callfn		fn;
 } dict;
 
-int	_putchar(void *x) {
-	ft_putchar(*(uint8_t *)x, WHITE);
+int	_putchar(va_list *args) {
+	char c = va_arg(args, char);
+	ft_putchar(c, WHITE);
 	return 1;
 }
 
-int	_putstr(void *x) {
-	return ft_putstr(*(char **)x, WHITE);
+int	_putstr(va_list *args) {
+	char *str = va_arg(args, char *);
+	return ft_putstr(str, WHITE);
 }
 
-int	_base10_itoa(void *x) {
-	int32_t n = *(int32_t *)x;
+int	_base10_itoa(va_list *args) {
+	int32_t n = va_arg(args, int32_t);
 	int32_t nlen = calc_len(n);
 	char	s[nlen];
 
@@ -26,8 +28,8 @@ int	_base10_itoa(void *x) {
 	return nlen;
 }
 
-int	_xbase16_itoa(void *x) {
-	uintptr_t n = (uint32_t)*(void **)x;
+int	_xbase16_itoa(va_list *args) {
+	int32_t n = va_arg(args, int32_t);
 	int32_t nlen = calc_len(n);
 	char	s[nlen];
 
@@ -36,8 +38,8 @@ int	_xbase16_itoa(void *x) {
 	return nlen;
 }
 
-int	_Xbase16_itoa(void *x) {
-	int32_t n = *(uint32_t *)x;
+int	_Xbase16_itoa(va_list *args) {
+	int32_t n = va_arg(args, int32_t);
 	int32_t nlen = calc_len(n);
 	char	s[nlen];
 
@@ -82,8 +84,7 @@ int	printf(const char *str, ...) {
 				retlen += _putchar("%");
 			} else {
 				callfn fn = find(*(str + 1));
-				void *iarg = va_arg(args, void *);
-				retlen += fn(&iarg);
+				retlen += fn(&args);
 			}
 			str++;
 		} else {
