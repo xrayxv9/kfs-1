@@ -1,4 +1,5 @@
 #include "multiboot.h"
+#include <stdbool.h>
 
 static const char keymap_normal[128] = {
     0,   27,  '1', '2', '3', '4', '5', '6', '7', '8', '9', '0', '-', '=', '\b',
@@ -30,6 +31,8 @@ static bool lshift = false;
 static bool rshift = false;
 static bool capslock = false;
 static bool extended = false;
+static bool alt = false;
+static bool ctrl = false;
 
 static char scancode_to_char(uint8_t scancode) {
     if (scancode >= 128) {
@@ -52,13 +55,19 @@ void keyboard_handler(void) {
     uint8_t scancode = inb(0x60);
 
     if (scancode == 0xE0) {
-        extended = true;
+        extended = true;	
         PIC_sendEOI(1);
         return;
     }
 
     if (extended) {
         extended = false;
+
+		if (alt && ctrl && scancode == LEFT_ARROW_SCANCODE){
+			switch_left_screen();
+		} else if (alt && ctrl && scancode == RIGHT_ARROW_SCANCODE){
+			switch_right_screen();
+		}
         PIC_sendEOI(1);
         return;
     }
@@ -72,8 +81,18 @@ void keyboard_handler(void) {
     } else if (scancode == RSHIFT_SCANCODE_RELEASED) {
         rshift = false;
     } else if (scancode == CAPSLOCK_SCANCODE) {
-        capslock = !capslock;
-    } else if (!(scancode & 0x80)) {
+		capslock = !capslock;
+    } else if (scancode == ALT_SCANCODE){
+		printf("alt");
+		alt = true;
+	} else if (scancode == CTRL_SCANCODE){
+		printf("ctrl");
+		ctrl = true;
+	} else if (scancode == CTRL_SCANCODE_RELEASE){
+		ctrl = false;
+	} else if (scancode == ALT_SCANCODE_RELEASE){
+		alt = false;
+	} else if (!(scancode & 0x80)) {
         char c = scancode_to_char(scancode);
         if (c != 0) {
 			ft_putchar(c, WHITE);

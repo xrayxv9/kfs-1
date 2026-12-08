@@ -27,20 +27,16 @@ void ft_putchar(uint8_t c, uint32_t color){
 	uint32_t pitch_in_pixels = g_display.pitch / 4;
 
 	if (c == '\n') {
-        *(g_display.cursor_x) = 0;
-        *(g_display.cursor_y) += g_display.char_size;
-		printf("%d", *g_display.cursor_y);
-		if (*g_display.cursor_y > g_display.height) {
-			*(g_display.cursor_y) -= 1;
-			scroll();
-		}
+        g_display.cursor_x = 0;
+        g_display.cursor_y += g_display.char_size;
+		printf("%d", g_display.cursor_y);
         return;
     }
 
     if (c == '\b') {
-        if (*g_display.cursor_x >= 8) {
-            *g_display.cursor_x -= 8;
-			cls(*(g_display.cursor_x), *(g_display.cursor_x) + 8, *(g_display.cursor_y), *(g_display.cursor_y) + g_display.char_size);
+        if (g_display.cursor_x >= 8) {
+            g_display.cursor_x -= 8;
+			cls(g_display.cursor_x, g_display.cursor_x + 8, g_display.cursor_y, g_display.cursor_y + g_display.char_size);
         }
 		return ;
     }
@@ -52,14 +48,14 @@ void ft_putchar(uint8_t c, uint32_t color){
 		return ;
 	}
 
-	cls(*(g_display.cursor_x), *(g_display.cursor_x) + 8, *(g_display.cursor_y), *(g_display.cursor_y) + g_display.char_size);
+		cls(g_display.cursor_x, g_display.cursor_x + 8, g_display.cursor_y, g_display.cursor_y + g_display.char_size);
 	for (uint32_t row = 0; row < g_display.char_size; row++) {
         uint8_t line = glyph[row];
-        uint32_t py = *(g_display.cursor_y) + row;
+        uint32_t py = g_display.cursor_y + row;
         if (py >= g_display.height)break ;
 
         for (uint32_t col = 0; col < 8; col++) {
-            uint32_t px = *(g_display.cursor_x) + col;
+            uint32_t px = g_display.cursor_x + col;
             if (px >= g_display.width) break;
 
             if (line & (1u << (7 - col))) {
@@ -68,15 +64,11 @@ void ft_putchar(uint8_t c, uint32_t color){
         }
     }
 
-	g_current_window->characters[*g_display.cursor_y / CHAR_HEIGHT][*g_display.cursor_x / CHAR_WIDTH] = c;
-	*g_display.cursor_x += 8;
-	if (*g_display.cursor_x + 8 > g_display.width) {
-		*g_display.cursor_x = 0;
-		*g_display.cursor_y += g_display.char_size;
-		if (*g_display.cursor_y >= g_display.height) {
-			*(g_display.cursor_y) -= 1;
-			scroll();
-		}
+	g_current_window->characters[g_display.cursor_y / CHAR_HEIGHT][g_display.cursor_x / CHAR_WIDTH] = c;
+	g_display.cursor_x += 8;
+	if (g_display.cursor_x + 8 > g_display.width) {
+		g_display.cursor_x = 0;
+		g_display.cursor_y += g_display.char_size;
 	}
 }
 

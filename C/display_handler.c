@@ -10,11 +10,15 @@ void	cls(uint32_t coo_x_begin, uint32_t coo_x_end, uint32_t coo_y_begin, uint32_
 
 void	display_screen(){
 	for (int y = 0; y < HEIGHT / CHAR_HEIGHT - 1; y++){
+		printf("%s", g_current_window->characters[0]);
 		for (int x = 0; x < WIDTH / CHAR_WIDTH - 1; x++){
 			ft_putchar(g_current_window->characters[y][x], WHITE);
 			if (g_current_window->characters[y][x] == '\n'){
 				y++;
 				break ;
+			}
+			else if (g_current_window->characters[y][x] == '\0'){
+				return;
 			}
 		}
 	}

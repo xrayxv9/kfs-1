@@ -33,6 +33,16 @@ extern char _binary_Lat15_Terminus16_psf_size[];
 #define RSHIFT_SCANCODE_PRESSED		0x36
 #define RSHIFT_SCANCODE_RELEASED	0xB6
 #define CAPSLOCK_SCANCODE			0x3A
+#define CTRL_SCANCODE				0x1D
+#define CTRL_SCANCODE_RELEASE		0x9D
+#define ALT_SCANCODE				0x38
+#define ALT_SCANCODE_RELEASE		0xD8
+#define LEFT_ARROW_SCANCODE			0x4B
+#define LEFT_ARROW_SCANCODE_RELEASE 0xCB
+#define RIGHT_ARROW_SCANCODE		0x4D
+#define RIGHT_ARROW_SCANCODE_RELEASE 0xCD
+
+
 #define WHITE						0x00FFFFFF
 #define BLACK						0x00000000
 
@@ -191,13 +201,11 @@ typedef struct {
     uint32_t	height;
     uint8_t		*glyphs;
 	uint32_t	char_size;
-    uint32_t	*cursor_x;
-    uint32_t	*cursor_y;
+    uint32_t	cursor_x;
+    uint32_t	cursor_y;
 } display_ctx_t;
 
 typedef struct {
-	uint32_t	cursor_y;
-	uint32_t	cursor_x;
 	uint8_t		characters[HEIGHT / CHAR_HEIGHT][WIDTH / CHAR_WIDTH];
 } multi_screen;
 
@@ -228,5 +236,8 @@ void		cls(uint32_t coo_x_begin, uint32_t coo_x_end, uint32_t coo_y_begin, uint32
 void		memmove(void *dst, void *src, uint32_t size);
 void		bzero(void *dest, uint32_t size);
 void		scroll();
+void		switch_left_screen();
+void		switch_right_screen();
+void		refresh();
 
 #endif
