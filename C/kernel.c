@@ -35,10 +35,13 @@ void kernel_main(uint32_t magic, struct multiboot_info *mbi) {
 		ft_putchar(s[i], WHITE);
 	}
 
-	printf("\nheight: %d \n", g_display.height);	
-	printf("size: %d\n", g_display.char_size);	
-	printf("width: %d\n", g_display.width);	
-	printf("str test: %s\n", "coucou");	
-	printf("char test: %c\n", 'c');	
-	printf("addr test: %p\n", str);	
+	//printf("\nheight: %d \n", g_display.height);	
+	//printf("size: %d\n", g_display.char_size);	
+	//printf("width: %d\n", g_display.width);	
+	//printf("str test: %s\n", "coucou");	
+	//printf("char test: %c\n", 'c');	
+	//printf("addr test: %p\n", str);	
+
+	printf("bonjour");
+	printf("test: %d, %d", 61, 55);
 }

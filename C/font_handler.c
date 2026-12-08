@@ -29,7 +29,7 @@ void ft_putchar(uint8_t c, uint32_t color){
 	if (c == '\n') {
         *(g_display.cursor_x) = 0;
         *(g_display.cursor_y) += g_display.char_size;
-		printf("%d", *g_display.cursor_y);
+		//printf("%d", *g_display.cursor_y);
 		if (*g_display.cursor_y > g_display.height) {
 			*(g_display.cursor_y) -= 1;
 			scroll();
