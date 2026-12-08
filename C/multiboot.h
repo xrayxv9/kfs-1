@@ -64,6 +64,27 @@ extern char _binary_Lat15_Terminus16_psf_size[];
 
 #define CASCADE_IRQ 2
 
+#define WIDTH		1920
+#define HEIGHT		1080
+#define	CHAR_HEIGHT	16
+#define	CHAR_WIDTH	8
+
+/****************************************/
+/*				MACROS					*/
+/****************************************/
+
+
+/****************************************/
+/*				ENUM					*/
+/****************************************/
+
+typedef enum {
+	PRIMARY_SCREEN = 0,
+	SECONDARY_SCREEN,
+	TERTIARY_SCREEN,
+	TOTAL_SCREEN,
+} e_screens;
+
 /****************************************/
 /*				TYPEDEF					*/
 /****************************************/
@@ -170,11 +191,20 @@ typedef struct {
     uint32_t	height;
     uint8_t		*glyphs;
 	uint32_t	char_size;
-    uint32_t	cursor_x;
-    uint32_t	cursor_y;
+    uint32_t	*cursor_x;
+    uint32_t	*cursor_y;
 } display_ctx_t;
 
+typedef struct {
+	uint32_t	cursor_y;
+	uint32_t	cursor_x;
+	uint8_t		characters[HEIGHT / CHAR_HEIGHT][WIDTH / CHAR_WIDTH];
+} multi_screen;
+
 extern display_ctx_t g_display;
+extern multi_screen	g_all_windows[TOTAL_SCREEN];
+extern multi_screen	*g_current_window;
+
 
 /****************************************/
 /*				FUNCTION				*/
@@ -194,5 +224,9 @@ uint32_t	ft_strlen(uint32_t *s);
 int			calc_len(int num);
 char		*itoa(int num, char *s, uint32_t len, char *base);
 int			printf(const char *str, ...);
+void		cls(uint32_t coo_x_begin, uint32_t coo_x_end, uint32_t coo_y_begin, uint32_t coo_y_end);
+void		memmove(void *dst, void *src, uint32_t size);
+void		bzero(void *dest, uint32_t size);
+void		scroll();
 
 #endif

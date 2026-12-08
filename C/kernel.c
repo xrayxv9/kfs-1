@@ -1,6 +1,8 @@
 #include "multiboot.h"
 
 display_ctx_t g_display;
+multi_screen	g_all_windows[TOTAL_SCREEN];
+multi_screen	*g_current_window = &g_all_windows[PRIMARY_SCREEN];
 
 void kernel_main(uint32_t magic, struct multiboot_info *mbi) {
     uint8_t *glyphs;
@@ -19,8 +21,8 @@ void kernel_main(uint32_t magic, struct multiboot_info *mbi) {
     g_display.width = mbi->framebuffer_width;
     g_display.height = mbi->framebuffer_height;
     g_display.glyphs = glyphs;
-    g_display.cursor_x = 0;
-    g_display.cursor_y = 0;
+    g_display.cursor_x = &g_current_window->cursor_x;
+    g_display.cursor_y = &g_current_window->cursor_y;
 
 	PIC_remap(0x20, 0x28);
 	IRQ_clear_mask(1);
@@ -33,8 +35,10 @@ void kernel_main(uint32_t magic, struct multiboot_info *mbi) {
 		ft_putchar(s[i], WHITE);
 	}
 
-	printf("\nHello World %d\n", 84);	
+	printf("\nheight: %d \n", g_display.height);	
+	printf("size: %d\n", g_display.char_size);	
+	printf("width: %d\n", g_display.width);	
 	printf("str test: %s\n", "coucou");	
 	printf("char test: %c\n", 'c');	
-	printf("addr test: %p\n", (void *)str);	
+	printf("addr test: %p\n", str);	
 }
