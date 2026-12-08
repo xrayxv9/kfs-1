@@ -21,12 +21,23 @@ void kernel_main(uint32_t magic, struct multiboot_info *mbi) {
     g_display.width = mbi->framebuffer_width;
     g_display.height = mbi->framebuffer_height;
     g_display.glyphs = glyphs;
-    g_display.cursor_x = &g_current_window->cursor_x;
-    g_display.cursor_y = &g_current_window->cursor_y;
+    g_display.cursor_x = 0;
+    g_display.cursor_y = 0;
 
 	PIC_remap(0x20, 0x28);
 	IRQ_clear_mask(1);
 	idt_init();
+
+
+	uint32_t size_line = sizeof(g_all_windows[0].characters[0]);
+	printf("size len : %d\n", size_line);
+	for (uint32_t i = 0; i < 3; i++){
+		for (uint32_t x = 0; x < HEIGHT / CHAR_HEIGHT; x++){
+			bzero(g_all_windows[i].characters[x], size_line);
+		}
+	}
+
+
 	uint32_t i = 42;
 	uint32_t len = calc_len(i);
 	char str[len];
