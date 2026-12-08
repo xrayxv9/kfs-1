@@ -23,6 +23,9 @@ void kernel_main(uint32_t magic, struct multiboot_info *mbi) {
     g_display.glyphs = glyphs;
     g_display.cursor_x = 0;
     g_display.cursor_y = 0;
+	g_display.writting_x = 0;
+    g_display.writting_y = 0;
+
 
 	PIC_remap(0x20, 0x28);
 	IRQ_clear_mask(1);
@@ -46,10 +49,5 @@ void kernel_main(uint32_t magic, struct multiboot_info *mbi) {
 		ft_putchar(s[i], WHITE);
 	}
 
-	printf("\nheight: %d \n", g_display.height);	
-	printf("size: %d\n", g_display.char_size);	
-	printf("width: %d\n", g_display.width);	
-	printf("str test: %s\n", "coucou");	
-	printf("char test: %c\n", 'c');	
-	printf("addr test: %p\n", str);	
+	printf("\n\n\n\nfirst line: %s\n", g_current_window->characters[0]);
 }

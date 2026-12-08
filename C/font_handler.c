@@ -29,7 +29,9 @@ void ft_putchar(uint8_t c, uint32_t color){
 	if (c == '\n') {
         g_display.cursor_x = 0;
         g_display.cursor_y += g_display.char_size;
-		printf("%d", g_display.cursor_y);
+		g_current_window->characters[g_display.writting_y][g_display.writting_x] = c;
+		g_display.writting_x = 0;
+		g_display.writting_y += 1;
         return;
     }
 
@@ -41,6 +43,7 @@ void ft_putchar(uint8_t c, uint32_t color){
 		return ;
     }
 	if (c == '\t'){
+		g_current_window->characters[g_display.cursor_y / CHAR_HEIGHT][g_display.cursor_x / CHAR_WIDTH] = c;
 		ft_putchar(' ', WHITE);
 		ft_putchar(' ', WHITE);
 		ft_putchar(' ', WHITE);
@@ -64,10 +67,13 @@ void ft_putchar(uint8_t c, uint32_t color){
         }
     }
 
-	g_current_window->characters[g_display.cursor_y / CHAR_HEIGHT][g_display.cursor_x / CHAR_WIDTH] = c;
+	g_current_window->characters[g_display.writting_y][g_display.writting_x] = c;
 	g_display.cursor_x += 8;
+	g_display.writting_x += 1;
 	if (g_display.cursor_x + 8 > g_display.width) {
 		g_display.cursor_x = 0;
+		g_display.writting_x = 0;
+		g_display.writting_y += 1;
 		g_display.cursor_y += g_display.char_size;
 	}
 }

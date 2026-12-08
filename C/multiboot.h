@@ -201,8 +201,10 @@ typedef struct {
     uint32_t	height;
     uint8_t		*glyphs;
 	uint32_t	char_size;
+	uint32_t	cursor_y;
     uint32_t	cursor_x;
-    uint32_t	cursor_y;
+	uint32_t	writting_y;
+	uint32_t	writting_x;
 } display_ctx_t;
 
 typedef struct {
