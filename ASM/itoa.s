@@ -9,6 +9,8 @@ itoa:
 	mov		ebp, esp	; stack frame
 
 	push	ebx
+	push	esi
+	push	edi
 
 	push	dword [ebp + 20]
 	call	strlen			; base len
@@ -24,7 +26,7 @@ itoa:
 	cmp		edi, 0				; check if the number is + of - 0
 	jge		.zero				; skip the next two lines if greater or equal than 0
 	neg		edi
-	mov		dword [esi], '-'
+	mov		byte [esi], '-'
 
 	.zero:
 	mov		eax, [ebp + 16]
@@ -34,11 +36,11 @@ itoa:
 	mov		[ebp + 16], eax
 	
 	.loop:
-    cmp     edi, [ebp - 8]
+    cmp     edi, [ebp - 16]
     jl      .end
     mov     eax, edi			; divide edi
     xor     edx, edx			; edx = 0, but more optimized
-    div     dword [ebp - 8]		; divide by the len
+    div     dword [ebp - 16]		; divide by the len
     mov     edi, eax			; updates the number
 	movzx	edx, byte [ebx + edx]
 	mov		eax, dword [ebp + 16]
@@ -54,6 +56,8 @@ itoa:
 	
 	mov		eax, [ebp + 12]    ; valeur de retour : buffer
 	add		esp, 4             ; retire la longueur sauvegardée
+	pop		edi
+	pop		esi
 	pop		ebx
 	pop		ebp
 	ret
