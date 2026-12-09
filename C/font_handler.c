@@ -39,6 +39,7 @@ void ft_putchar(uint8_t c, uint32_t color){
         if (g_display.cursor_x >= 8) {
             g_display.cursor_x -= 8;
 			cls(g_display.cursor_x, g_display.cursor_x + 8, g_display.cursor_y, g_display.cursor_y + g_display.char_size);
+			g_current_window->characters[g_display.writting_y][g_display.writting_x] = 0x0;
         }
 		return ;
     }
