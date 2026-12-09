@@ -83,10 +83,8 @@ void keyboard_handler(void) {
     } else if (scancode == CAPSLOCK_SCANCODE) {
 		capslock = !capslock;
     } else if (scancode == ALT_SCANCODE){
-		printf("alt");
 		alt = true;
 	} else if (scancode == CTRL_SCANCODE){
-		printf("ctrl");
 		ctrl = true;
 	} else if (scancode == CTRL_SCANCODE_RELEASE){
 		ctrl = false;
