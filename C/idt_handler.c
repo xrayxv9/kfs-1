@@ -31,7 +31,7 @@ void idt_keyboard(){
 void idt_timer(){
 	idt_set_descriptor(0x20, isr_stub_timer, 0x8E);
 	vectors[0x20] = true;
-	outb(0x43, 0x32);
+	outb(0x43, 0x36);
 	outb(0x40, TIMER & 0xFF); /* High byte */
 	outb(0x40, TIMER >> 8); /* Low byte */
 }
