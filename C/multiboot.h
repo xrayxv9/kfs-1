@@ -81,6 +81,8 @@ extern char _binary_Lat15_Terminus16_psf_size[];
 #define WIDTH_CHAR_SCREEN	241		/* 1920 ÷ 8 = 240 + 1 (\0)*/
 #define HEIGHT_CHAR_SCREEN	68		/* 1080 ÷ 16 ≈ 67.5 -> 68*/
 
+#define TIMER	1193				/* arround 100Mhz, 1 tick every 10ms */
+
 /****************************************/
 /*				MACROS					*/
 /****************************************/
@@ -245,5 +247,6 @@ void		scroll();
 void		switch_left_screen();
 void		switch_right_screen();
 void		refresh();
+void		timer_handler();
 
 #endif
