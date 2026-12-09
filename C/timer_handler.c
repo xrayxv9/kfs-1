@@ -92,11 +92,7 @@ void	timer_handler(){
 	static uint8_t counter = 0;
 	static bool hidden = true;
 	if (counter == 60){
-		if (hidden){
-			print_cursor();
-		} else{
-			hide_cursor();
-		}
+		hidden ? print_cursor() : hide_cursor();
 		hidden = !hidden;
 		counter = 0;
 	} else{
