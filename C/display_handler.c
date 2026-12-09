@@ -10,6 +10,7 @@ void	cls(uint32_t coo_x_begin, uint32_t coo_x_end, uint32_t coo_y_begin, uint32_
 
 void display_screen(void)
 {
+    uint32_t saved_x = g_display.cursor_x;
     uint32_t saved_y = g_display.cursor_y;
 
     for (uint32_t y = 0; y < HEIGHT_CHAR_SCREEN; y++) {
@@ -24,7 +25,7 @@ void display_screen(void)
         }
     }
 	
-    g_display.cursor_x = 0;
+    g_display.cursor_x = saved_x;
     g_display.cursor_y = saved_y;
 }
 

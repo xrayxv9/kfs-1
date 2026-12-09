@@ -27,6 +27,10 @@ void handle_char(uint8_t c, uint32_t color) {
 	if (c == '\n' && g_display.writting_y + 1 >= HEIGHT_CHAR_SCREEN - 1) {
 		g_current_window->characters[g_display.writting_y][g_display.writting_x] = c;
 		scroll();
+		g_display.writting_x = 0;
+		g_display.writting_y = HEIGHT_CHAR_SCREEN - 2;
+		g_display.cursor_x = 0;
+		g_display.cursor_y = g_display.writting_y * g_display.char_size;
 		return ;
 	}
 
@@ -34,8 +38,8 @@ void handle_char(uint8_t c, uint32_t color) {
         if (g_display.cursor_x >= 8) {
             g_display.cursor_x -= 8;
 			cls(g_display.cursor_x, g_display.cursor_x + 8, g_display.cursor_y, g_display.cursor_y + g_display.char_size);
-			g_current_window->characters[g_display.writting_y][g_display.writting_x] = 0x0;
 			g_display.writting_x--;
+			g_current_window->characters[g_display.writting_y][g_display.writting_x] = 0x0;
         }
 		return ;
     }
