@@ -52,7 +52,7 @@ void ft_putchar(uint8_t c, uint32_t color){
 		return ;
 	}
 
-		cls(g_display.cursor_x, g_display.cursor_x + 8, g_display.cursor_y, g_display.cursor_y + g_display.char_size);
+	cls(g_display.cursor_x, g_display.cursor_x + 8, g_display.cursor_y, g_display.cursor_y + g_display.char_size);
 	for (uint32_t row = 0; row < g_display.char_size; row++) {
         uint8_t line = glyph[row];
         uint32_t py = g_display.cursor_y + row;
