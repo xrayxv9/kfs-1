@@ -24,7 +24,15 @@ FONT_PATH = FONTS/
 
 # Source Files (noms de fichiers seuls)
 ASM_BOOT = boot.s
-C_KERNEL = kernel.c font_handler.c pic_handler.c idt_handler.c keyboard_handler.c printf.c display_handler.c
+C_KERNEL = kernel.c \
+		   font_handler.c \
+		   pic_handler.c \
+		   idt_handler.c \
+		   keyboard_handler.c \
+		   printf.c \
+		   display_handler.c \
+		   multi_screen_handler.c \
+		   timer_handler.c
 ASM_INT = interrupt.s strlen.s itoa.s calc_len.s bzero.s memmove.s
 FONT_FILE = Lat15-Terminus16.psf
 HEADERS = $(C_PATH)multiboot.h
