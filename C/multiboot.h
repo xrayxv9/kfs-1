@@ -252,7 +252,8 @@ void		switch_right_screen();
 void		refresh();
 void		timer_handler();
 void		put_pixel(uint32_t x, uint32_t y, uint32_t color);
-void		write_char(uint8_t c, uint32_t color);
 void		handle_char(uint8_t c, uint32_t color);
+void		write_char(uint8_t c, uint32_t color);
+void		display_char(uint8_t c, uint32_t color);
 
 #endif

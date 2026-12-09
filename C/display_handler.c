@@ -9,8 +9,13 @@ void	cls(uint32_t coo_x_begin, uint32_t coo_x_end, uint32_t coo_y_begin, uint32_
 }
 
 void	display_screen(){
-	for (uint32_t y = 0; y <= g_current_window->writting_y; y++){
-		printf("%s", g_current_window->characters[y]);
+	for (uint32_t y = 0; y <= g_current_window->writting_y; y++) {
+		for (uint32_t x = 0; x < WIDTH_CHAR_SCREEN; x++) {
+			if (g_current_window->characters[y][x] == 0x0)
+				break;
+			// The display_char do not modify cursor and writting position
+			display_char(g_current_window->characters[y][x], WHITE);
+		}
 	}
 }
 

@@ -47,10 +47,8 @@ void handle_char(uint8_t c, uint32_t color) {
 	write_char(c, color);
 }
 
-
+// Modify the characters buffer, cursor position and writting position
 void write_char(uint8_t c, uint32_t color) {
-	const uint8_t *glyph = g_display.glyphs + (uint32_t)c * g_display.char_size;
-	
 	if (c == '\n') {
         g_display.cursor_x = 0;
 		g_current_window->characters[g_display.writting_y][g_display.writting_x] = c;
@@ -61,6 +59,23 @@ void write_char(uint8_t c, uint32_t color) {
     }
 
 	cls(g_display.cursor_x, g_display.cursor_x + 8, g_display.cursor_y, g_display.cursor_y + g_display.char_size);
+	display_char(c, color);
+
+	g_current_window->characters[g_display.writting_y][g_display.writting_x] = c;
+	g_display.cursor_x += 8;
+	g_display.writting_x += 1;
+	if (g_display.cursor_x + 8 > g_display.width) {
+		g_display.cursor_x = 0;
+		g_display.writting_x = 0;
+		g_display.writting_y += 1;
+		g_display.cursor_y += g_display.char_size;
+	}
+}
+
+// Only write to the screen, without modifying anything else
+void display_char(char c, uint32_t color) {
+	const uint8_t *glyph = g_display.glyphs + (uint32_t)c * g_display.char_size;
+
 	for (uint32_t row = 0; row < g_display.char_size; row++) {
         uint8_t line = glyph[row];
         uint32_t py = g_display.cursor_y + row;
@@ -75,16 +90,6 @@ void write_char(uint8_t c, uint32_t color) {
             }
         }
     }
-
-	g_current_window->characters[g_display.writting_y][g_display.writting_x] = c;
-	g_display.cursor_x += 8;
-	g_display.writting_x += 1;
-	if (g_display.cursor_x + 8 > g_display.width) {
-		g_display.cursor_x = 0;
-		g_display.writting_x = 0;
-		g_display.writting_y += 1;
-		g_display.cursor_y += g_display.char_size;
-	}
 }
 
 uint32_t	ft_putstr(char *str, uint32_t color) {
