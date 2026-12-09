@@ -11,7 +11,7 @@ CC = i386-elf-gcc
 LD = i386-elf-gcc
 
 # Compiler & Assembler Flags
-CFLAGS = -std=gnu99 -ffreestanding -O2 -Wall -Wextra
+CFLAGS = -std=gnu99 -ffreestanding -O2 -Wall -Wextra -fno-builtin -fno-stack-protector -fno-rtti -nostdlib -nodefaultlibs -fno-exceptions
 LDFLAGS = -T LINKER/linker.ld -ffreestanding -O2 -nostdlib
 NASM_FLAGS = -f elf32
 
