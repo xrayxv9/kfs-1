@@ -24,7 +24,6 @@ uint8_t	*init_font(uint32_t *out_charsize){
 
 void ft_putchar(uint8_t c, uint32_t color){
 	const uint8_t *glyph = g_display.glyphs + (uint32_t)c * g_display.char_size;
-	uint32_t pitch_in_pixels = g_display.pitch / 4;
 
 	if (c == '\n') {
         g_display.cursor_x = 0;
@@ -52,7 +51,7 @@ void ft_putchar(uint8_t c, uint32_t color){
 		return ;
 	}
 
-		cls(g_display.cursor_x, g_display.cursor_x + 8, g_display.cursor_y, g_display.cursor_y + g_display.char_size);
+	cls(g_display.cursor_x, g_display.cursor_x + 8, g_display.cursor_y, g_display.cursor_y + g_display.char_size);
 	for (uint32_t row = 0; row < g_display.char_size; row++) {
         uint8_t line = glyph[row];
         uint32_t py = g_display.cursor_y + row;
@@ -63,7 +62,7 @@ void ft_putchar(uint8_t c, uint32_t color){
             if (px >= g_display.width) break;
 
             if (line & (1u << (7 - col))) {
-                g_display.fb[py * pitch_in_pixels + px] = color;
+				put_pixel(px, py, color);
             }
         }
     }

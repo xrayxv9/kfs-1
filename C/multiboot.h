@@ -81,6 +81,8 @@ extern char _binary_Lat15_Terminus16_psf_size[];
 #define WIDTH_CHAR_SCREEN	241		/* 1920 ÷ 8 = 240 + 1 (\0)*/
 #define HEIGHT_CHAR_SCREEN	68		/* 1080 ÷ 16 ≈ 67.5 -> 68*/
 
+#define TIMER	11932				/* arround 100Mhz, 1 tick every 10ms */
+
 /****************************************/
 /*				MACROS					*/
 /****************************************/
@@ -215,10 +217,14 @@ typedef struct {
 	uint8_t		characters[HEIGHT_CHAR_SCREEN][WIDTH_CHAR_SCREEN];
 } multi_screen;
 
+/****************************************/
+/*				GLOBALS					*/
+/****************************************/
+
 extern display_ctx_t g_display;
 extern multi_screen	g_all_windows[TOTAL_SCREEN];
 extern multi_screen	*g_current_window;
-
+extern uint32_t		g_pitch;
 
 /****************************************/
 /*				FUNCTION				*/
@@ -245,5 +251,8 @@ void		scroll();
 void		switch_left_screen();
 void		switch_right_screen();
 void		refresh();
+void		timer_handler();
+void		put_pixel(uint32_t x, uint32_t y, uint32_t color);
+
 
 #endif
