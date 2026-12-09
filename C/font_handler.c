@@ -73,7 +73,7 @@ void write_char(uint8_t c, uint32_t color) {
 }
 
 // Only write to the screen, without modifying anything else
-void display_char(char c, uint32_t color) {
+void display_char(uint8_t c, uint32_t color) {
 	const uint8_t *glyph = g_display.glyphs + (uint32_t)c * g_display.char_size;
 
 	for (uint32_t row = 0; row < g_display.char_size; row++) {
