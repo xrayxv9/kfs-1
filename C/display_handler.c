@@ -14,7 +14,7 @@ void	display_screen(){
 			if (g_current_window->characters[y][x] == 0x0)
 				break;
 			// The display_char do not modify cursor and writting position
-			display_char(g_current_window->characters[y][x], WHITE);
+			write_char(g_current_window->characters[y][x], WHITE);
 		}
 	}
 }
@@ -24,7 +24,7 @@ void	refresh(){
 	display_screen();
 }
 
-void scroll(){
+void scroll() {
 	for (uint32_t y = 1; y <= HEIGHT_CHAR_SCREEN - 1; y++) {
 		for (uint32_t x = 0; x < WIDTH_CHAR_SCREEN; x++) {
 			g_current_window->characters[y - 1][x] = g_current_window->characters[y][x];
