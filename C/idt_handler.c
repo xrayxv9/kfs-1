@@ -9,6 +9,7 @@ static idtr_t idtr;
 static bool vectors[IDT_MAX_DESCRIPTORS];
 extern void* isr_stub_table[];
 extern void isr_stub_keyboard(void);
+extern void isr_stub_timer(void);
 
 // inits a single idt
 void idt_set_descriptor(uint8_t vector, void* isr, uint8_t flags) {
@@ -27,6 +28,15 @@ void idt_keyboard(){
 	vectors[0x21] = true;
 }
 
+void idt_timer(){
+	idt_set_descriptor(0x20, isr_stub_timer, 0x8E);
+	vectors[0x20] = true;
+	outb(0x43, 0x32);
+	outb(0x40, TIMER & 0xFF); /* High byte */
+	outb(0x40, TIMER >> 8); /* Low byte */
+}
+
+
 void idt_init() {
     idtr.base = (uintptr_t)&idt[0];
     idtr.limit = (uint16_t)sizeof(idt_entry_t) * IDT_MAX_DESCRIPTORS - 1;
@@ -36,6 +46,7 @@ void idt_init() {
         vectors[vector] = true;
     }
 	idt_keyboard();
+	idt_timer();
 
     __asm__ volatile ("lidt %0" : : "m"(idtr)); // load the new IDT
     __asm__ volatile ("sti"); // set the interrupt flag
