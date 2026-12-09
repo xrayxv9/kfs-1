@@ -253,6 +253,8 @@ void		switch_right_screen();
 void		refresh();
 void		timer_handler();
 void		put_pixel(uint32_t x, uint32_t y, uint32_t color);
+void		hide_cursor();
+void		print_cursor();
 
 
 #endif

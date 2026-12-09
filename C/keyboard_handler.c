@@ -93,7 +93,10 @@ void keyboard_handler(void) {
 	} else if (!(scancode & 0x80)) {
         char c = scancode_to_char(scancode);
         if (c != 0) {
+			hide_cursor();
 			ft_putchar(c, WHITE);
+			print_cursor();
+			
         }
     }
 	
