@@ -22,17 +22,11 @@ uint8_t	*init_font(uint32_t *out_charsize){
 	return glyphs;
 }
 
-void ft_putchar(uint8_t c, uint32_t color){
-	const uint8_t *glyph = g_display.glyphs + (uint32_t)c * g_display.char_size;
 
-	if (c == '\n') {
-        g_display.cursor_x = 0;
-        g_display.cursor_y += g_display.char_size;
-		g_current_window->characters[g_display.writting_y][g_display.writting_x] = c;
-		g_display.writting_x = 0;
-		g_display.writting_y += 1;
-        return;
-    }
+void handle_char(uint8_t c, uint32_t color) {
+	if (c == '\n' && g_display.writting_y + 1 >= HEIGHT_CHAR_SCREEN - 1) {
+		scroll();
+	}
 
     if (c == '\b') {
         if (g_display.cursor_x >= 8) {
@@ -43,11 +37,28 @@ void ft_putchar(uint8_t c, uint32_t color){
         }
 		return ;
     }
+
 	if (c == '\t'){
 		g_current_window->characters[g_display.cursor_y / CHAR_HEIGHT][g_display.cursor_x / CHAR_WIDTH] = c;
 		printf("\t");
 		return ;
 	}
+	
+	write_char(c, color);
+}
+
+
+void write_char(uint8_t c, uint32_t color) {
+	const uint8_t *glyph = g_display.glyphs + (uint32_t)c * g_display.char_size;
+	
+	if (c == '\n') {
+        g_display.cursor_x = 0;
+		g_current_window->characters[g_display.writting_y][g_display.writting_x] = c;
+		g_display.writting_x = 0;
+		g_display.writting_y++;
+        g_display.cursor_y += g_display.char_size;
+		return;
+    }
 
 	cls(g_display.cursor_x, g_display.cursor_x + 8, g_display.cursor_y, g_display.cursor_y + g_display.char_size);
 	for (uint32_t row = 0; row < g_display.char_size; row++) {
@@ -76,12 +87,11 @@ void ft_putchar(uint8_t c, uint32_t color){
 	}
 }
 
-
 uint32_t	ft_putstr(char *str, uint32_t color) {
 	char *start = str;
 
 	while(*str != 0) {
-		ft_putchar(*str, color);
+		write_char(*str, color);
 		str++;	
 	}
 	return str - start;	

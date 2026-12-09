@@ -1,6 +1,5 @@
 #include "multiboot.h"
 
-
 void	cls(uint32_t coo_x_begin, uint32_t coo_x_end, uint32_t coo_y_begin, uint32_t coo_y_end){
 	for (uint32_t y = coo_y_begin; y < coo_y_end; y++){
 		for (uint32_t x = coo_x_begin; x < coo_x_end; x++){
@@ -21,8 +20,17 @@ void	refresh(){
 }
 
 void scroll(){
-	memmove(g_current_window->characters[0], g_current_window->characters[1], (HEIGHT / CHAR_HEIGHT - 1) * sizeof g_current_window->characters[0]);
-	bzero(g_current_window->characters[HEIGHT / CHAR_HEIGHT - 1], WIDTH / CHAR_WIDTH);
+	for (uint32_t y = 1; y <= HEIGHT_CHAR_SCREEN - 1; y++) {
+		for (uint32_t x = 0; x < WIDTH_CHAR_SCREEN; x++) {
+			g_current_window->characters[y - 1][x] = g_current_window->characters[y][x];
+			
+			//Clear the last screen row
+			if (y == HEIGHT_CHAR_SCREEN - 1) {
+				g_current_window->characters[y][x] = 0x0;
+			}
+		}
+	}
+	
 	refresh();
 }
 

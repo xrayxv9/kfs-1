@@ -9,7 +9,7 @@ typedef struct {
 
 int	_putchar(va_list *args) {
 	int c = va_arg(*args, int);
-	ft_putchar(c, WHITE);
+	write_char(c, WHITE);
 	return 1;
 }
 
@@ -85,7 +85,7 @@ int	printf(const char *str, ...) {
 	while(*str != '\0') {
 		if (*str == '%') {
 			if (*(str + 1) == '%') {
-				ft_putchar('%', WHITE);
+				write_char('%', WHITE);
 				retlen++;
 			} else {
 				callfn fn = find(*(str + 1));
@@ -95,7 +95,7 @@ int	printf(const char *str, ...) {
 			}
 			str++;
 		} else {
-			ft_putchar(*str, WHITE);
+			write_char(*str, WHITE);
 			retlen++;	
 		}
 		str++;
