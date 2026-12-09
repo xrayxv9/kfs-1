@@ -77,7 +77,9 @@ extern char _binary_Lat15_Terminus16_psf_size[];
 #define WIDTH		1920
 #define HEIGHT		1080
 #define	CHAR_HEIGHT	16
-#define	CHAR_WIDTH	8
+#define	CHAR_WIDTH			8
+#define WIDTH_CHAR_SCREEN	241		/* 1920 ÷ 8 = 240 + 1 (\0)*/
+#define HEIGHT_CHAR_SCREEN	68		/* 1080 ÷ 16 ≈ 67.5 -> 68*/
 
 /****************************************/
 /*				MACROS					*/
@@ -208,7 +210,9 @@ typedef struct {
 } display_ctx_t;
 
 typedef struct {
-	uint8_t		characters[HEIGHT / CHAR_HEIGHT][WIDTH / CHAR_WIDTH];
+	uint32_t	writting_x;
+	uint32_t	writting_y;
+	uint8_t		characters[HEIGHT_CHAR_SCREEN][WIDTH_CHAR_SCREEN];
 } multi_screen;
 
 extern display_ctx_t g_display;
