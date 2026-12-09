@@ -1,8 +1,10 @@
 #include "multiboot.h"
 
-display_ctx_t g_display;
+display_ctx_t	g_display;
 multi_screen	g_all_windows[TOTAL_SCREEN];
 multi_screen	*g_current_window = &g_all_windows[PRIMARY_SCREEN];
+uint32_t	g_pitch = 0;
+
 
 void kernel_main(uint32_t magic, struct multiboot_info *mbi) {
     uint8_t *glyphs;
@@ -29,9 +31,10 @@ void kernel_main(uint32_t magic, struct multiboot_info *mbi) {
 
 	PIC_remap(0x20, 0x28);
 	IRQ_clear_mask(1);
+	IRQ_clear_mask(0);
 	idt_init();
 
-
+	g_pitch = g_display.pitch / 4;
 	uint32_t size_line = sizeof(g_all_windows[0].characters[0]);
 	for (uint32_t i = 0; i < 3; i++){
 		for (uint32_t x = 0; x < HEIGHT_CHAR_SCREEN; x++){
