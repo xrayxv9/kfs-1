@@ -33,21 +33,15 @@ void kernel_main(uint32_t magic, struct multiboot_info *mbi) {
 
 
 	uint32_t size_line = sizeof(g_all_windows[0].characters[0]);
-	printf("size len : %d\n", size_line);
 	for (uint32_t i = 0; i < 3; i++){
-		for (uint32_t x = 0; x < HEIGHT / CHAR_HEIGHT; x++){
+		for (uint32_t x = 0; x < HEIGHT_CHAR_SCREEN; x++){
 			bzero(g_all_windows[i].characters[x], size_line);
 		}
+		g_all_windows[i].writting_y = 0;
+		g_all_windows[i].writting_x = 0;
 	}
 
 
-	uint32_t i = 42;
-	uint32_t len = calc_len(i);
-	char str[len];
-	char *s = itoa(i, str, len, "0123456789");
-	for (int i = 0; s[i]; i++){
-		ft_putchar(s[i], WHITE);
-	}
-
-	printf("\n\n\n\nfirst line: %s\n", g_current_window->characters[0]);
+	printf("size: %d\n", size_line);
+	printf("height: %d\n", HEIGHT_CHAR_SCREEN);
 }
