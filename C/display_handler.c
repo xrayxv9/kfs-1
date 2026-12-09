@@ -8,15 +8,24 @@ void	cls(uint32_t coo_x_begin, uint32_t coo_x_end, uint32_t coo_y_begin, uint32_
 	}
 }
 
-void	display_screen(){
-	for (uint32_t y = 0; y <= g_current_window->writting_y; y++) {
-		for (uint32_t x = 0; x < WIDTH_CHAR_SCREEN; x++) {
-			if (g_current_window->characters[y][x] == 0x0)
-				break;
-			// The display_char do not modify cursor and writting position
-			write_char(g_current_window->characters[y][x], WHITE);
-		}
-	}
+void display_screen(void)
+{
+    uint32_t saved_y = g_display.cursor_y;
+
+    for (uint32_t y = 0; y < HEIGHT_CHAR_SCREEN; y++) {
+        for (uint32_t x = 0; x < WIDTH_CHAR_SCREEN - 1; x++) {
+            uint8_t c = g_current_window->characters[y][x];
+            if (c == 0 || c == '\n')
+                break;
+
+            g_display.cursor_x = x * CHAR_WIDTH;
+            g_display.cursor_y = y * g_display.char_size;
+            display_char(c, WHITE);
+        }
+    }
+	
+    g_display.cursor_x = 0;
+    g_display.cursor_y = saved_y;
 }
 
 void	refresh(){

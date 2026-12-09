@@ -25,6 +25,7 @@ uint8_t	*init_font(uint32_t *out_charsize){
 
 void handle_char(uint8_t c, uint32_t color) {
 	if (c == '\n' && g_display.writting_y + 1 >= HEIGHT_CHAR_SCREEN - 1) {
+		g_current_window->characters[g_display.writting_y][g_display.writting_x] = c;
 		scroll();
 		return ;
 	}
