@@ -35,7 +35,17 @@ void ft_putchar(uint8_t c, uint32_t color){
     }
 
     if (c == '\b') {
-        if (g_display.cursor_x >= 8) {
+		if (g_display.cursor_x == 0 && g_display.new_line){
+			g_display.cursor_y -= g_display.char_size;
+			g_display.cursor_x = WIDTH - 8;
+			g_display.writting_x = CHAR_WIDTH;
+			g_display.writting_y = HEIGHT_CHAR_SCREEN;
+
+			cls(g_display.cursor_x, g_display.cursor_x + 8, g_display.cursor_y, g_display.cursor_y + g_display.char_size);
+			g_current_window->characters[g_display.writting_y][g_display.writting_x] = 0x0;
+			g_display.new_line = false;
+
+		} else if (g_display.cursor_x > (g_display.new_line ? 1 : 64)) {
             g_display.cursor_x -= 8;
 			cls(g_display.cursor_x, g_display.cursor_x + 8, g_display.cursor_y, g_display.cursor_y + g_display.char_size);
 			g_current_window->characters[g_display.writting_y][g_display.writting_x] = 0x0;
@@ -69,6 +79,7 @@ void ft_putchar(uint8_t c, uint32_t color){
 	g_display.cursor_x += 8;
 	g_display.writting_x += 1;
 	if (g_display.cursor_x + 8 > g_display.width) {
+		g_display.new_line++;
 		g_display.cursor_x = 0;
 		g_display.writting_x = 0;
 		g_display.writting_y += 1;

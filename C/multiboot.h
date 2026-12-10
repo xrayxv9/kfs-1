@@ -15,6 +15,27 @@ extern char _binary_Lat15_Terminus16_psf_end[];
 extern char _binary_Lat15_Terminus16_psf_size[];
 
 /****************************************/
+/*				ASCII ART				*/
+/****************************************/
+
+#define ASCII \
+    "         +++++          +++[>+>++>\n" \
+    "        +++>++        ++>+++++>+++++\n" \
+    "       +>+++++       ++>+        ++++\n" \
+    "      +++ >+++       ++++        ++>+\n" \
+    "     +++  ++++                   ++>+\n" \
+    "    +++   ++++                  +++>\n" \
+    "   +++    ++++                 ++++\n" \
+    "  +>+     ++++               ++++\n" \
+    " +++      +>++             ++++\n" \
+    "++++++++>+++++++++       ++++\n" \
+    "++>+++++++++++++++     +<<<\n" \
+    "          <<<<        <<<<\n" \
+    "          <<<<       <-]>\n" \
+    "          >>>>       >>----.++++<<<<<\n" \
+    "          <<>>       >>>>++.--<<<<<<.\n"
+
+/****************************************/
 /*				MACROS					*/
 /****************************************/
 
@@ -37,10 +58,21 @@ extern char _binary_Lat15_Terminus16_psf_size[];
 #define CTRL_SCANCODE_RELEASE		0x9D
 #define ALT_SCANCODE				0x38
 #define ALT_SCANCODE_RELEASE		0xD8
+
 #define LEFT_ARROW_SCANCODE			0x4B
 #define LEFT_ARROW_SCANCODE_RELEASE 0xCB
+
 #define RIGHT_ARROW_SCANCODE		0x4D
 #define RIGHT_ARROW_SCANCODE_RELEASE 0xCD
+
+#define UP_ARROW_SCANCODE			0x48
+#define UP_ARROW_SCANCODE_RELEASE	0xC8
+
+#define DOWN_ARROW_SCANCODE			0x50
+#define DOWN_ARROW_SCANCODE_RELEASE	0xD0
+
+#define ENTER_SCANCODE				0x1C
+#define ENTER_SCANCODE_RELEAS		0x9C
 
 
 #define WHITE						0x00FFFFFF
@@ -81,7 +113,9 @@ extern char _binary_Lat15_Terminus16_psf_size[];
 #define WIDTH_CHAR_SCREEN	241		/* 1920 ÷ 8 = 240 + 1 (\0)*/
 #define HEIGHT_CHAR_SCREEN	68		/* 1080 ÷ 16 ≈ 67.5 -> 68*/
 
-#define TIMER	11932				/* arround 100Mhz, 1 tick every 10ms */
+#define TIMER				11932				/* arround 100Mhz, 1 tick every 10ms */
+
+#define PROMPT_SIZE			64
 
 /****************************************/
 /*				MACROS					*/
@@ -114,6 +148,9 @@ typedef signed short		int16_t;
 typedef signed int			int32_t;
 typedef signed long long	int64_t;
 typedef signed int			intptr_t;
+
+typedef int (*callfn)(va_list *args);
+
 
 /****************************************/
 /*				STRUCT					*/
@@ -209,6 +246,7 @@ typedef struct {
     uint32_t	cursor_x;
 	uint32_t	writting_y;
 	uint32_t	writting_x;
+	uint8_t		new_line;
 } display_ctx_t;
 
 typedef struct {
@@ -216,6 +254,18 @@ typedef struct {
 	uint32_t	writting_y;
 	uint8_t		characters[HEIGHT_CHAR_SCREEN][WIDTH_CHAR_SCREEN];
 } multi_screen;
+
+typedef struct {
+	const char	key;
+	callfn		fn;
+} dict;
+
+typedef struct {
+	uint8_t	scancode;
+	bool		*var;
+	bool		value;
+} dict_scancode;
+
 
 /****************************************/
 /*				GLOBALS					*/
@@ -225,6 +275,8 @@ extern display_ctx_t g_display;
 extern multi_screen	g_all_windows[TOTAL_SCREEN];
 extern multi_screen	*g_current_window;
 extern uint32_t		g_pitch;
+extern int32_t		g_virtual_y;
+
 
 /****************************************/
 /*				FUNCTION				*/
@@ -255,6 +307,11 @@ void		timer_handler();
 void		put_pixel(uint32_t x, uint32_t y, uint32_t color);
 void		hide_cursor();
 void		print_cursor();
+void		print_prompt();
+void		init_multi_screen();
+void		up_arrow();
+void		down_arrow();
+
 
 
 #endif
