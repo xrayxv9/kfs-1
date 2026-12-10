@@ -64,7 +64,7 @@ void shiftup_line_pixels_array(uint32_t nline) {
 	uint32_t lines_not_shifted = HEIGHT_CHAR_SCREEN - nline;
 	uint32_t remaining_pixels = lines_not_shifted * g_pitch * CHAR_HEIGHT;
 
-	memmove(g_display.fb, g_display.fb + g_pitch * CHAR_HEIGHT * nline, remaining_pixels);
+	memmove(g_display.fb, g_display.fb + g_pitch * CHAR_HEIGHT * nline, remaining_pixels * sizeof(*g_display.fb));
 }
 
 void print_prompt(){
