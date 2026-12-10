@@ -255,6 +255,9 @@ typedef struct {
 	uint8_t		characters[HEIGHT_CHAR_SCREEN][WIDTH_CHAR_SCREEN];
 	uint32_t	colors[HEIGHT_CHAR_SCREEN][WIDTH_CHAR_SCREEN];
 	uint8_t		index;
+	uint8_t		written_line;
+	uint32_t	validated_x;
+	uint32_t	validated_y;
 } multi_screen;
 
 typedef struct {
