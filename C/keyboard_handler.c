@@ -95,7 +95,8 @@ void keyboard_handler(void) {
 			switch_right_screen();
 		} 
 		else if (UP_ARROW_SCANCODE == scancode){
-			up_arrow();
+			if (g_current_window->written_line > 0)
+				up_arrow();
 		}
 		PIC_sendEOI(1);
         return;
@@ -115,6 +116,8 @@ void keyboard_handler(void) {
 		if (scancode == ENTER_SCANCODE){
 			g_display.new_line = 0;
 			print_prompt();
+			g_current_window->validated_x = g_display.writting_x;
+			g_current_window->validated_y = g_display.writting_y;
 			g_virtual_y = -1;
 		}
     }
