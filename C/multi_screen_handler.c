@@ -27,3 +27,17 @@ void switch_left_screen(){
 	}
 }
 
+void	init_multi_screen(){
+	uint32_t size_line = sizeof(g_all_windows[0].characters[0]);
+	for (uint32_t i = 0; i < 3; i++){
+		for (uint32_t x = 0; x < HEIGHT_CHAR_SCREEN; x++){
+			bzero(g_all_windows[i].characters[x], size_line);
+			bzero(g_all_windows[i].colors[x], size_line);
+		}
+		g_all_windows[i].index = i;
+		g_all_windows[i].writting_y = 0;
+		g_all_windows[i].writting_x = 0;
+	}
+	printf("%s\n", ASCII);
+	print_prompt();
+}
