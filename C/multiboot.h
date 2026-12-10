@@ -253,6 +253,8 @@ typedef struct {
 	uint32_t	writting_x;
 	uint32_t	writting_y;
 	uint8_t		characters[HEIGHT_CHAR_SCREEN][WIDTH_CHAR_SCREEN];
+	uint32_t	colors[HEIGHT_CHAR_SCREEN][WIDTH_CHAR_SCREEN];
+	uint8_t		index;
 } multi_screen;
 
 typedef struct {
