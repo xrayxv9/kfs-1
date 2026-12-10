@@ -1,12 +1,5 @@
 #include "multiboot.h"
 
-typedef int (*callfn)(va_list *args);
-
-typedef struct {
-	const char	key;
-	callfn		fn;
-} dict;
-
 int	_putchar(va_list *args) {
 	int c = va_arg(*args, int);
 	write_char(c, WHITE);

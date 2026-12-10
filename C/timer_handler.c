@@ -57,6 +57,8 @@ static uint32_t arround[16][3] = {
     {0x008A2BE2, 0x008A2BE2, 0x008A2BE2}
 };
 
+static uint8_t counter = 0;
+
 void	*choose_gradiant(){
 	static uint8_t gradiant = 0;
 	uint32_t (*current_array)[3] = 0x0;
@@ -88,8 +90,11 @@ void	hide_cursor(){
 	cls(g_display.cursor_x, g_display.cursor_x + 3, g_display.cursor_y, g_display.cursor_y + 16);
 }
 
+void	reset_counter(){
+	counter = 0;
+}
+
 void	timer_handler(){
-	static uint8_t counter = 0;
 	static bool hidden = true;
 	if (counter == 60){
 		hidden ? print_cursor() : hide_cursor();

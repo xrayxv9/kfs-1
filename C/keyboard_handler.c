@@ -1,6 +1,13 @@
 #include "multiboot.h"
 #include <stdbool.h>
 
+static bool lshift = false;
+static bool rshift = false;
+static bool capslock = false;
+static bool extended = false;
+static bool alt = false;
+static bool ctrl = false;
+
 static const char keymap_normal[128] = {
     0,   27,  '1', '2', '3', '4', '5', '6', '7', '8', '9', '0', '-', '=', '\b',
     '\t', 'q', 'w', 'e', 'r', 't', 'y', 'u', 'i', 'o', 'p', '[', ']', '\n',
@@ -27,12 +34,17 @@ static const char keymap_shift[128] = {
     0,   0
 };
 
-static bool lshift = false;
-static bool rshift = false;
-static bool capslock = false;
-static bool extended = false;
-static bool alt = false;
-static bool ctrl = false;
+static dict_scancode scancode_hit[] = {
+	{LSHIFT_SCANCODE_PRESSED,  &lshift, true},
+	{LSHIFT_SCANCODE_RELEASED, &lshift, false},
+	{RSHIFT_SCANCODE_PRESSED,  &rshift, true},
+	{RSHIFT_SCANCODE_RELEASED, &rshift, false},
+	{CTRL_SCANCODE, &ctrl, true},
+	{CTRL_SCANCODE_RELEASE, &ctrl, false},
+	{ALT_SCANCODE, &alt, true},
+	{ALT_SCANCODE_RELEASE, &alt, false},
+	{0x0, 0x0, false},
+};
 
 static char scancode_to_char(uint8_t scancode) {
     if (scancode >= 128) {
@@ -51,6 +63,20 @@ static char scancode_to_char(uint8_t scancode) {
     return c;
 }
 
+bool	special_cases(uint8_t scancode){
+	int i = 0;
+	while (scancode_hit[i].scancode != 0x0){
+		if (scancode == scancode_hit[i].scancode){
+			*(scancode_hit[i].var) = scancode_hit[i].value;
+			return true;
+		}
+		i++;
+	}
+	return false;
+}
+
+
+
 void keyboard_handler(void) {
     uint8_t scancode = inb(0x60);
 
@@ -67,34 +93,33 @@ void keyboard_handler(void) {
 			switch_left_screen();
 		} else if (alt && ctrl && scancode == RIGHT_ARROW_SCANCODE){
 			switch_right_screen();
+		} 
+		else if (UP_ARROW_SCANCODE == scancode){
+			if (g_current_window->written_line > 0)
+				up_arrow();
 		}
-        PIC_sendEOI(1);
+		PIC_sendEOI(1);
         return;
     }
-
-    if (scancode == LSHIFT_SCANCODE_PRESSED) {
-        lshift = true;
-    } else if (scancode == LSHIFT_SCANCODE_RELEASED) {
-        lshift = false;
-    } else if (scancode == RSHIFT_SCANCODE_PRESSED) {
-        rshift = true;
-    } else if (scancode == RSHIFT_SCANCODE_RELEASED) {
-        rshift = false;
-    } else if (scancode == CAPSLOCK_SCANCODE) {
-		capslock = !capslock;
-    } else if (scancode == ALT_SCANCODE){
-		alt = true;
-	} else if (scancode == CTRL_SCANCODE){
-		ctrl = true;
-	} else if (scancode == CTRL_SCANCODE_RELEASE){
-		ctrl = false;
-	} else if (scancode == ALT_SCANCODE_RELEASE){
-		alt = false;
-	} else if (!(scancode & 0x80)) {
+	if (special_cases(scancode)){
+		PIC_sendEOI(1);
+		return;
+	}
+	if (!(scancode & 0x80)) {
         char c = scancode_to_char(scancode);
         if (c != 0) {
+            hide_cursor();
 			handle_char(c, WHITE);
+			print_cursor();
+			
         }
+		if (scancode == ENTER_SCANCODE){
+			g_display.new_line = 0;
+			print_prompt();
+			g_current_window->validated_x = g_display.writting_x;
+			g_current_window->validated_y = g_display.writting_y;
+			g_virtual_y = -1;
+		}
     }
 	
 

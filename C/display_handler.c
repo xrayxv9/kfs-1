@@ -12,16 +12,17 @@ void display_screen(void)
 {
     uint32_t saved_x = g_display.cursor_x;
     uint32_t saved_y = g_display.cursor_y;
+	uint8_t c;
 
     for (uint32_t y = 0; y < HEIGHT_CHAR_SCREEN; y++) {
         for (uint32_t x = 0; x < WIDTH_CHAR_SCREEN - 1; x++) {
-            uint8_t c = g_current_window->characters[y][x];
+            c = g_current_window->characters[y][x];
             if (c == 0 || c == '\n')
                 break;
 
             g_display.cursor_x = x * CHAR_WIDTH;
             g_display.cursor_y = y * g_display.char_size;
-            display_char(c, WHITE);
+            display_char(c, g_current_window->colors[y][x]);
         }
     }
 	

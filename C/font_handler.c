@@ -26,6 +26,7 @@ uint8_t	*init_font(uint32_t *out_charsize){
 void handle_char(uint8_t c, uint32_t color) {
 	if (c == '\n' && g_display.writting_y + 1 >= HEIGHT_CHAR_SCREEN - 1) {
 		g_current_window->characters[g_display.writting_y][g_display.writting_x] = c;
+		g_current_window->colors[g_display.writting_y][g_display.writting_x] = color;
 		scroll();
 		g_display.writting_x = 0;
 		g_display.writting_y = HEIGHT_CHAR_SCREEN - 2;
@@ -35,9 +36,22 @@ void handle_char(uint8_t c, uint32_t color) {
 	}
 
     if (c == '\b') {
-        if (g_display.cursor_x >= 8) {
+		if (g_display.cursor_x == 0 && g_display.new_line){
+			g_display.cursor_y -= g_display.char_size;
+			g_display.cursor_x = WIDTH - 8;
+			g_display.writting_x = CHAR_WIDTH;
+			g_display.writting_y = HEIGHT_CHAR_SCREEN;
+
+			cls(g_display.cursor_x, g_display.cursor_x + 8, g_display.cursor_y, g_display.cursor_y + g_display.char_size);
+			g_current_window->characters[g_display.writting_y][g_display.writting_x] = 0x0;
+			g_current_window->colors[g_display.writting_y][g_display.writting_x] = 0x0;
+			g_display.new_line--;
+
+		} else if (g_display.cursor_x > (g_display.new_line ? 1 : 64)) {
             g_display.cursor_x -= 8;
 			cls(g_display.cursor_x, g_display.cursor_x + 8, g_display.cursor_y, g_display.cursor_y + g_display.char_size);
+			g_current_window->characters[g_display.writting_y][g_display.writting_x] = 0x0;
+			g_current_window->colors[g_display.writting_y][g_display.writting_x] = 0x0;
 			g_display.writting_x--;
 			g_current_window->characters[g_display.writting_y][g_display.writting_x] = 0x0;
         }
@@ -68,6 +82,7 @@ void write_char(uint8_t c, uint32_t color) {
 	display_char(c, color);
 
 	g_current_window->characters[g_display.writting_y][g_display.writting_x] = c;
+	g_current_window->colors[g_display.writting_y][g_display.writting_x] = color;
 	g_display.cursor_x += 8;
 	g_display.writting_x += 1;
 	if (g_display.cursor_x + 8 > g_display.width) {
