@@ -93,9 +93,10 @@ void keyboard_handler(void) {
 			switch_left_screen();
 		} else if (alt && ctrl && scancode == RIGHT_ARROW_SCANCODE){
 			switch_right_screen();
-		} else if (UP_ARROW_SCANCODE == scancode){
-			up_arrow();
-		}
+		} 
+		// else if (UP_ARROW_SCANCODE == scancode){
+		// 	up_arrow();
+		// }
 		PIC_sendEOI(1);
         return;
     }
