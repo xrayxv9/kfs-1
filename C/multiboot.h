@@ -320,7 +320,7 @@ void		print_prompt();
 void		init_multi_screen();
 void		up_arrow();
 void		down_arrow();
-
+void		shiftup_line_pixels_array(uint32_t nline);
 
 
 #endif

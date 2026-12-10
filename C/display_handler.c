@@ -37,27 +37,34 @@ void	refresh(){
 
 void scroll() {
 	uint8_t	c;
-	for (uint32_t y = 1; y <= HEIGHT_CHAR_SCREEN - 1; y++) {
+	for (uint32_t y = 1; y < HEIGHT_CHAR_SCREEN; y++) {
 		for (uint32_t x = 0; x < WIDTH_CHAR_SCREEN; x++) {
 			c = g_current_window->characters[y][x];
+            if (c == 0 || c == '\n')
+				break;
+			
 			g_current_window->characters[y - 1][x] = c;
 			g_current_window->colors[y - 1][x] = g_current_window->colors[y][x];
-
-            if (c == 0 || c == '\n')
-                break;
-
-			//Clear the last screen row
-			if (y == HEIGHT_CHAR_SCREEN - 1) {
-				g_current_window->characters[y][x] = 0x0;
-			}
 		}
 	}
+
+	//Clear the last screen row
+	for (uint32_t x = 0; x < WIDTH_CHAR_SCREEN; x++) {
+		g_current_window->characters[HEIGHT_CHAR_SCREEN - 1][x] = 0x0;
+	}
 	
-	refresh();
+	shiftup_line_pixels_array(1);
 }
 
 void put_pixel(uint32_t x, uint32_t y, uint32_t color){
 	g_display.fb[y * g_pitch + x] = color;
+}
+
+void shiftup_line_pixels_array(uint32_t nline) {
+	uint32_t lines_not_shifted = HEIGHT_CHAR_SCREEN - nline;
+	uint32_t remaining_pixels = lines_not_shifted * g_pitch * CHAR_HEIGHT;
+
+	memmove(g_display.fb, g_display.fb + g_pitch * CHAR_HEIGHT * nline, remaining_pixels);
 }
 
 void print_prompt(){
