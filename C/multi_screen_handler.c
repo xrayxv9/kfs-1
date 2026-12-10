@@ -37,6 +37,9 @@ void	init_multi_screen(){
 		g_all_windows[i].index = i;
 		g_all_windows[i].writting_y = 0;
 		g_all_windows[i].writting_x = 0;
+		g_all_windows[i].written_line = 0;
+		g_all_windows[i].validated_y = 14;
+		g_all_windows[i].validated_x = 7;
 	}
 	printf("%s\n", ASCII);
 	print_prompt();
