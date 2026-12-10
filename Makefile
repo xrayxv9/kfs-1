@@ -32,8 +32,16 @@ C_KERNEL = kernel.c \
 		   printf.c \
 		   display_handler.c \
 		   multi_screen_handler.c \
-		   timer_handler.c
-ASM_INT = interrupt.s strlen.s itoa.s calc_len.s bzero.s memmove.s
+		   timer_handler.c \
+		   buffer.c \
+		   
+ASM_INT = interrupt.s \
+		  strlen.s \
+		  itoa.s \
+		  calc_len.s \
+		  bzero.s \
+		  memmove.s \
+		  strcmp.s
 FONT_FILE = Lat15-Terminus16.psf
 HEADERS = $(C_PATH)multiboot.h
 
@@ -96,7 +104,10 @@ $(KERNEL_BIN): $(ASM_BOOT_OBJ) $(ASM_OBJ) $(C_OBJ) $(FONT_OBJ)
 $(ISO_IMAGE): $(KERNEL_BIN)
 	mkdir -p $(ISODIR)/boot/grub
 	cp $(KERNEL_BIN) $(ISODIR)/boot/$(OS_NAME)
-	grub-mkrescue -o $@ $(ISODIR)
+	grub-mkrescue \
+	  --install-modules="biosdisk iso9660 normal multiboot" \
+	  --fonts="" --locales="" \
+	  -o $@ $(ISODIR)
 
 # Clean up object files and kernel binary
 clean:
