@@ -3,7 +3,8 @@
 display_ctx_t	g_display;
 multi_screen	g_all_windows[TOTAL_SCREEN];
 multi_screen	*g_current_window = &g_all_windows[PRIMARY_SCREEN];
-uint32_t	g_pitch = 0;
+uint32_t		g_pitch = 0;
+int32_t			g_virtual_y = -1;
 
 
 void kernel_main(uint32_t magic, struct multiboot_info *mbi) {
@@ -27,24 +28,14 @@ void kernel_main(uint32_t magic, struct multiboot_info *mbi) {
     g_display.cursor_y = 0;
 	g_display.writting_x = 0;
     g_display.writting_y = 0;
+	g_pitch = g_display.pitch / 4;
+	g_display.new_line = 0;
 
 
+
+	init_multi_screen();
 	PIC_remap(0x20, 0x28);
 	IRQ_clear_mask(1);
 	IRQ_clear_mask(0);
 	idt_init();
-
-	g_pitch = g_display.pitch / 4;
-	uint32_t size_line = sizeof(g_all_windows[0].characters[0]);
-	for (uint32_t i = 0; i < 3; i++){
-		for (uint32_t x = 0; x < HEIGHT_CHAR_SCREEN; x++){
-			bzero(g_all_windows[i].characters[x], size_line);
-		}
-		g_all_windows[i].writting_y = 0;
-		g_all_windows[i].writting_x = 0;
-	}
-
-
-	printf("size: %d\n", size_line);
-	printf("height: %d\n", HEIGHT_CHAR_SCREEN);
 }
