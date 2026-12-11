@@ -292,6 +292,8 @@ typedef struct{
 	uint8_t		cycle;
 	uint8_t		packet[3];
 	uint32_t	colors[16][8];
+	int32_t		saved_y;
+	int32_t		saved_x;
 } t_mouse;
 
 
@@ -303,6 +305,7 @@ extern display_ctx_t g_display;
 extern multi_screen	g_all_windows[TOTAL_SCREEN];
 extern multi_screen	*g_current_window;
 extern uint32_t		g_pitch;
+extern t_mouse		g_mouse;
 
 
 /****************************************/
@@ -344,5 +347,9 @@ void		down_arrow();
 void		shiftup_line_pixels_array(uint32_t nline);
 void		display_mouse(uint32_t x, uint32_t y);
 void		display_back(uint32_t x, uint32_t y, uint32_t colors[16][8]);
+void		refresh_post_movement();
+void		refresh_mouse_pre_movement();
+
+
 
 #endif

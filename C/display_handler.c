@@ -37,6 +37,8 @@ void	refresh(){
 
 void scroll() {
 	uint8_t	c;
+
+	refresh_mouse_pre_movement();
 	for (uint32_t y = 1; y < HEIGHT_CHAR_SCREEN; y++) {
 		for (uint32_t x = 0; x < WIDTH_CHAR_SCREEN; x++) {
 			c = g_current_window->characters[y][x];
@@ -54,6 +56,7 @@ void scroll() {
 	}
 	
 	shiftup_line_pixels_array(1);
+	refresh_post_movement();
 }
 
 void put_pixel(uint32_t x, uint32_t y, uint32_t color){

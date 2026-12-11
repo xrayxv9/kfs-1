@@ -2,7 +2,7 @@
 
 void clear()
 {
-	cls(PROMPT_SIZE, WIDTH - PROMPT_SIZE, g_display.cursor_y, g_display.cursor_y + 16);
+	cls(PROMPT_SIZE, WIDTH, g_display.cursor_y, g_display.cursor_y + 16);
 	bzero(g_current_window->characters[g_display.writting_y] + PROMPT_SIZE_CHAR, WIDTH_CHAR_SCREEN - PROMPT_SIZE_CHAR);
 
 }
