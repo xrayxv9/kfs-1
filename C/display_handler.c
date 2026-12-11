@@ -91,3 +91,35 @@ void print_prompt(){
 	write_char(' ', WHITE);
 
 }
+
+void	display_mouse(uint32_t x, uint32_t y){
+	static const uint8_t	cursor[16][8] = {
+		{1, 0, 0, 0, 0, 0, 0, 0},
+		{1, 1, 0, 0, 0, 0, 0, 0},
+		{1, 2, 1, 0, 0, 0, 0, 0},
+		{1, 2, 2, 1, 0, 0, 0, 0},
+		{1, 2, 2, 2, 1, 0, 0, 0},
+		{1, 2, 2, 2, 2, 1, 0, 0},
+		{1, 2, 2, 2, 2, 2, 1, 0},
+		{1, 2, 2, 2, 2, 2, 2, 1},
+		{1, 2, 2, 2, 2, 1, 1, 1},
+		{1, 2, 2, 1, 2, 1, 0, 0},
+		{1, 2, 1, 0, 1, 2, 1, 0},
+		{1, 1, 0, 0, 1, 2, 1, 0},
+		{1, 0, 0, 0, 0, 1, 2, 1},
+		{0, 0, 0, 0, 0, 1, 2, 1},
+		{0, 0, 0, 0, 0, 0, 1, 1},
+		{0, 0, 0, 0, 0, 0, 0, 1},
+	};
+	for (uint8_t virtual_y = 0; virtual_y < CHAR_HEIGHT; virtual_y++){
+		for (uint8_t virtual_x = 0; virtual_x  < CHAR_WIDTH; virtual_x++){
+			if (cursor[virtual_y][virtual_x] != 0){
+				put_pixel(virtual_x + x, virtual_y + y, cursor[virtual_y][virtual_x] == 1 ? WHITE : 0x00FF6F00);
+			}
+		}
+	}
+}
+
+void	display_back(uint32_t x, uint32_t y, uint32_t colors[16][8], uint8_t characters[16][8]){
+
+}
