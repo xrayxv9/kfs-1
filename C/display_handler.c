@@ -43,16 +43,12 @@ void scroll() {
 			g_current_window->characters[y - 1][x] = c;
 			g_current_window->colors[y - 1][x] = g_current_window->colors[y][x];
 
-            if (c == 0 || c == '\n')
-                break;
-
 			//Clear the last screen row
 			if (y == HEIGHT_CHAR_SCREEN - 1) {
 				g_current_window->characters[y][x] = 0x0;
 			}
 		}
 	}
-	
 	refresh();
 }
 
