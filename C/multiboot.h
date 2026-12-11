@@ -341,9 +341,8 @@ void		print_prompt();
 void		init_multi_screen();
 void		up_arrow();
 void		down_arrow();
+void		shiftup_line_pixels_array(uint32_t nline);
 void		display_mouse(uint32_t x, uint32_t y);
 void		display_back(uint32_t x, uint32_t y, uint32_t colors[16][8]);
-
-
 
 #endif
