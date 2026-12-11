@@ -319,7 +319,8 @@ void		outb(uint16_t port, uint8_t val);
 uint8_t		inb(uint16_t port);
 void		PIC_sendEOI(uint8_t irq);
 uint32_t	ft_putstr(char *str, uint32_t color);
-uint32_t	ft_strlen(uint32_t *s);
+uint32_t	strlen(uint8_t *s);
+uint32_t	strcmp(uint8_t *s1, uint8_t *s2);
 int			calc_len(int num);
 char		*itoa(int num, char *s, uint32_t len, char *base);
 int			printf(const char *str, ...);
@@ -344,5 +345,6 @@ void		up_arrow();
 void		down_arrow();
 void		shiftup_line_pixels_array(uint32_t nline);
 void		display_mouse(uint32_t x, uint32_t y);
+void		handle_commands();
 
 #endif

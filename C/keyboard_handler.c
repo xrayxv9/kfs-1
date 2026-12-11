@@ -120,6 +120,7 @@ void keyboard_handler(void) {
 			print_cursor();
         }
 		if (scancode == ENTER_SCANCODE){
+			handle_commands();
 			print_prompt();
 			g_current_window->virtual_y = 900;
 			g_current_window->written_line++;
