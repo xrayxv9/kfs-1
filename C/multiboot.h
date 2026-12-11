@@ -116,7 +116,18 @@ extern char _binary_Lat15_Terminus16_psf_size[];
 #define TIMER				11932				/* arround 100Mhz, 1 tick every 10ms */
 
 #define PROMPT_SIZE			64
+#define PROMPT_SIZE_CHAR	9
 
+#define IRQ_TIMER			0
+#define IRQ_KEYBOARD		1
+#define IRQ_SLAVE			2
+#define IRQ_MOUSE			12
+
+#define MOUSE_DATA_PORT			0x60
+#define MOUSE_CMD_PORT			0x64
+#define MOUSE_ACTIVATE_CMD		0xA8
+#define MOUSE_READ_CONFIG		0x20
+#define MOUSE_WRITE_CONFIG		0x60
 /****************************************/
 /*				MACROS					*/
 /****************************************/
@@ -246,7 +257,6 @@ typedef struct {
     uint32_t	cursor_x;
 	uint32_t	writting_y;
 	uint32_t	writting_x;
-	uint8_t		new_line;
 } display_ctx_t;
 
 typedef struct {
@@ -258,8 +268,9 @@ typedef struct {
 	uint32_t	colors[HEIGHT_CHAR_SCREEN][WIDTH_CHAR_SCREEN];
 	uint8_t		index;
 	uint8_t		written_line;
-	uint32_t	validated_x;
-	uint32_t	validated_y;
+	bool		init;
+	uint32_t	virtual_y;
+
 } multi_screen;
 
 typedef struct {
@@ -273,6 +284,17 @@ typedef struct {
 	bool		value;
 } dict_scancode;
 
+typedef struct{
+	uint32_t	x;
+	uint32_t	y;
+	uint8_t		left_click;
+	uint8_t		right_click;
+	uint8_t		cycle;
+	uint8_t		packet[3];
+	uint32_t	colors[16][8];
+	uint8_t		used[16][8];
+} t_mouse;
+
 
 /****************************************/
 /*				GLOBALS					*/
@@ -282,7 +304,6 @@ extern display_ctx_t g_display;
 extern multi_screen	g_all_windows[TOTAL_SCREEN];
 extern multi_screen	*g_current_window;
 extern uint32_t		g_pitch;
-extern int32_t		g_virtual_y;
 
 
 /****************************************/
@@ -310,6 +331,7 @@ void		switch_left_screen();
 void		switch_right_screen();
 void		refresh();
 void		timer_handler();
+void		mouse_handler();
 void		put_pixel(uint32_t x, uint32_t y, uint32_t color);
 void		handle_char(uint8_t c, uint32_t color);
 void		write_char(uint8_t c, uint32_t color);
@@ -321,6 +343,6 @@ void		init_multi_screen();
 void		up_arrow();
 void		down_arrow();
 void		shiftup_line_pixels_array(uint32_t nline);
-
+void		display_mouse(uint32_t x, uint32_t y);
 
 #endif
