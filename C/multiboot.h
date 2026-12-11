@@ -350,6 +350,10 @@ void		display_mouse(uint32_t x, uint32_t y);
 void		display_back(uint32_t x, uint32_t y, uint32_t colors[16][8]);
 void		refresh_post_movement();
 void		refresh_mouse_pre_movement();
+bool		image_decode_base64_bmp(const char *base64, uint32_t *pixels,
+			uint32_t max_pixels, uint32_t *width, uint32_t *height);
+bool		image_display_base64_bmp(const char *base64, uint32_t *pixels,
+			uint32_t max_pixels);
 void		handle_commands();
 
 #endif
