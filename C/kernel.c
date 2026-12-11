@@ -4,6 +4,7 @@ display_ctx_t	g_display;
 multi_screen	g_all_windows[TOTAL_SCREEN];
 multi_screen	*g_current_window = &g_all_windows[PRIMARY_SCREEN];
 uint32_t		g_pitch = 0;
+t_mouse			g_mouse = {0};
 
 
 void kernel_main(uint32_t magic, struct multiboot_info *mbi) {
