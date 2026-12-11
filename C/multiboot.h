@@ -118,6 +118,16 @@ extern char _binary_Lat15_Terminus16_psf_size[];
 #define PROMPT_SIZE			64
 #define PROMPT_SIZE_CHAR	9
 
+#define IRQ_TIMER			0
+#define IRQ_KEYBOARD		1
+#define IRQ_SLAVE			2
+#define IRQ_MOUSE			12
+
+#define MOUSE_DATA_PORT			0x60
+#define MOUSE_CMD_PORT			0x64
+#define MOUSE_ACTIVATE_CMD		0xA8
+#define MOUSE_READ_CONFIG		0x20
+#define MOUSE_WRITE_CONFIG		0x60
 /****************************************/
 /*				MACROS					*/
 /****************************************/
@@ -274,6 +284,17 @@ typedef struct {
 	bool		value;
 } dict_scancode;
 
+typedef struct{
+	uint32_t	x;
+	uint32_t	y;
+	uint8_t		left_click;
+	uint8_t		right_click;
+	uint8_t		cycle;
+	uint8_t		packet[3];
+	uint32_t	colors[16][8];
+	uint8_t		used[16][8];
+} t_mouse;
+
 
 /****************************************/
 /*				GLOBALS					*/
@@ -321,6 +342,7 @@ void		print_prompt();
 void		init_multi_screen();
 void		up_arrow();
 void		down_arrow();
+void		display_mouse(uint32_t x, uint32_t y);
 
 
 
