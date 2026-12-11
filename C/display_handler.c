@@ -120,6 +120,10 @@ void	display_mouse(uint32_t x, uint32_t y){
 	}
 }
 
-void	display_back(uint32_t x, uint32_t y, uint32_t colors[16][8], uint8_t characters[16][8]){
-
+void	display_back(uint32_t x, uint32_t y, uint32_t colors[16][8]){
+	for (uint8_t virtual_y = 0; virtual_y < CHAR_HEIGHT; virtual_y++){
+		for (uint8_t virtual_x = 0; virtual_x  < CHAR_WIDTH; virtual_x++){
+			put_pixel(virtual_x + x, virtual_y + y, colors[virtual_y][virtual_x]);
+		}
+	}
 }

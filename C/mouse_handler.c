@@ -2,6 +2,14 @@
 
 static t_mouse mouse = {0};
 
+void	save_color(){
+	for (uint8_t virtual_y = 0; virtual_y < CHAR_HEIGHT; virtual_y++){
+		for (uint8_t virtual_x = 0; virtual_x  < CHAR_WIDTH; virtual_x++){
+			mouse.colors[virtual_y][virtual_x] = g_display.fb[ (virtual_y + mouse.y ) * g_pitch + (virtual_x + mouse.x)];
+		}
+	}
+}
+
 /**
  *	MOUSE DOCUMENTATION
  *
@@ -50,8 +58,10 @@ void	mouse_apply_info(){
 	} else if (next_y >= HEIGHT- CHAR_HEIGHT){
 		next_y = HEIGHT - CHAR_HEIGHT;
 	}
+	display_back(mouse.x, mouse.y, mouse.colors);
 	mouse.x = next_x;
 	mouse.y = next_y;
+	save_color();
 	display_mouse(mouse.x, mouse.y);
 }
 

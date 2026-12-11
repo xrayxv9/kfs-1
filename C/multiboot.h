@@ -292,7 +292,6 @@ typedef struct{
 	uint8_t		cycle;
 	uint8_t		packet[3];
 	uint32_t	colors[16][8];
-	uint8_t		used[16][8];
 } t_mouse;
 
 
@@ -343,6 +342,7 @@ void		init_multi_screen();
 void		up_arrow();
 void		down_arrow();
 void		display_mouse(uint32_t x, uint32_t y);
+void		display_back(uint32_t x, uint32_t y, uint32_t colors[16][8]);
 
 
 
