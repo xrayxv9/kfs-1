@@ -31,7 +31,9 @@ void kernel_main(uint32_t magic, struct multiboot_info *mbi) {
 
 	init_multi_screen();
 	PIC_remap(0x20, 0x28);
-	IRQ_clear_mask(1);
-	IRQ_clear_mask(0);
+	IRQ_clear_mask(IRQ_TIMER);
+	IRQ_clear_mask(IRQ_KEYBOARD);
+	IRQ_clear_mask(IRQ_SLAVE);
+	IRQ_clear_mask(IRQ_MOUSE);
 	idt_init();
 }
