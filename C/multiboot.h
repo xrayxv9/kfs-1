@@ -116,6 +116,7 @@ extern char _binary_Lat15_Terminus16_psf_size[];
 #define TIMER				11932				/* arround 100Mhz, 1 tick every 10ms */
 
 #define PROMPT_SIZE			64
+#define PROMPT_SIZE_CHAR	9
 
 /****************************************/
 /*				MACROS					*/
@@ -246,7 +247,6 @@ typedef struct {
     uint32_t	cursor_x;
 	uint32_t	writting_y;
 	uint32_t	writting_x;
-	uint8_t		new_line;
 } display_ctx_t;
 
 typedef struct {
@@ -258,8 +258,8 @@ typedef struct {
 	uint32_t	colors[HEIGHT_CHAR_SCREEN][WIDTH_CHAR_SCREEN];
 	uint8_t		index;
 	uint8_t		written_line;
-	uint32_t	validated_x;
-	uint32_t	validated_y;
+	bool		init;
+
 } multi_screen;
 
 typedef struct {
@@ -282,7 +282,7 @@ extern display_ctx_t g_display;
 extern multi_screen	g_all_windows[TOTAL_SCREEN];
 extern multi_screen	*g_current_window;
 extern uint32_t		g_pitch;
-extern int32_t		g_virtual_y;
+extern uint32_t		g_virtual_y;
 
 
 /****************************************/
