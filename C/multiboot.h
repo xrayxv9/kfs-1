@@ -259,6 +259,7 @@ typedef struct {
 	uint8_t		index;
 	uint8_t		written_line;
 	bool		init;
+	uint32_t	virtual_y;
 
 } multi_screen;
 
@@ -282,7 +283,6 @@ extern display_ctx_t g_display;
 extern multi_screen	g_all_windows[TOTAL_SCREEN];
 extern multi_screen	*g_current_window;
 extern uint32_t		g_pitch;
-extern uint32_t		g_virtual_y;
 
 
 /****************************************/

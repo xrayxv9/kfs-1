@@ -48,6 +48,7 @@ void	init_multi_screen(){
 		g_all_windows[i].cursor_x = 0;
 		g_all_windows[i].cursor_y = 0;
 		g_all_windows[i].written_line = 0;
+		g_all_windows[i].virtual_y = 900;
 		if (i == PRIMARY_SCREEN){
 			g_all_windows[i].init = true;
 		} else{

@@ -100,7 +100,7 @@ void keyboard_handler(void) {
 			}
 		}
 		else if (DOWN_ARROW_SCANCODE == scancode){
-			if (g_virtual_y != 900 && g_virtual_y != g_display.writting_y){
+			if (g_current_window->virtual_y != 900 && g_current_window->virtual_y != g_display.writting_y){
 				down_arrow();
 			}
 		}
@@ -121,7 +121,7 @@ void keyboard_handler(void) {
         }
 		if (scancode == ENTER_SCANCODE){
 			print_prompt();
-			g_virtual_y = 900;
+			g_current_window->virtual_y = 900;
 			g_current_window->written_line++;
 		}
     }
